@@ -1,2 +1,3 @@
 ST001|Luis Enriquez|214551|luisinho2@gmail.com|Hardware|Media|Mala conexión de mouse|Pendiente
 ST002|Angel Torres|204912|angeltowers@gmail.com|Software|Media|No es posible la descarga de archivos|Pendiente
+ST003|Luis Álvarez|231090|luisalvarez27@gmail.com|Virus y malware|Alta|Se metió un troyano a mi PC|Pendiente
