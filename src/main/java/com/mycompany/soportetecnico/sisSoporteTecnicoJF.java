@@ -1,10 +1,13 @@
 package com.mycompany.soportetecnico;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -58,9 +61,9 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblResultados = new javax.swing.JTable();
         jLabel23 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cmbEstado = new javax.swing.JComboBox<>();
         btnCambiarEstado = new javax.swing.JButton();
-        jLabel24 = new javax.swing.JLabel();
+        lblEstadoSistema = new javax.swing.JLabel();
 
         jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(255, 255, 255));
@@ -93,7 +96,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7)
                     .addComponent(jLabel1))
-                .addContainerGap(656, Short.MAX_VALUE))
+                .addContainerGap(674, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -185,6 +188,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setText("Limpiar");
         btnLimpiar.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.gray, java.awt.Color.gray));
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
         cmbPrioridad.setBackground(new java.awt.Color(0, 0, 0));
         cmbPrioridad.setForeground(new java.awt.Color(255, 255, 255));
@@ -315,10 +319,12 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblResultados);
         if (tblResultados.getColumnModel().getColumnCount() > 0) {
             tblResultados.getColumnModel().getColumn(0).setMaxWidth(50);
-            tblResultados.getColumnModel().getColumn(2).setMaxWidth(60);
-            tblResultados.getColumnModel().getColumn(5).setMaxWidth(60);
+            tblResultados.getColumnModel().getColumn(1).setPreferredWidth(90);
+            tblResultados.getColumnModel().getColumn(2).setPreferredWidth(65);
+            tblResultados.getColumnModel().getColumn(3).setPreferredWidth(150);
+            tblResultados.getColumnModel().getColumn(4).setPreferredWidth(120);
+            tblResultados.getColumnModel().getColumn(5).setPreferredWidth(65);
             tblResultados.getColumnModel().getColumn(6).setPreferredWidth(300);
-            tblResultados.getColumnModel().getColumn(6).setMaxWidth(100);
             tblResultados.getColumnModel().getColumn(7).setMaxWidth(70);
         }
 
@@ -326,52 +332,55 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         jLabel23.setForeground(new java.awt.Color(255, 255, 255));
         jLabel23.setText("Cambiar estado");
 
-        jComboBox1.setBackground(new java.awt.Color(0, 0, 0));
-        jComboBox1.setForeground(new java.awt.Color(255, 255, 255));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "En Proceso", "Resuelto" }));
-        jComboBox1.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.black, java.awt.Color.black));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        cmbEstado.setBackground(new java.awt.Color(0, 0, 0));
+        cmbEstado.setForeground(new java.awt.Color(255, 255, 255));
+        cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "En Proceso", "Resuelto" }));
+        cmbEstado.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.black, java.awt.Color.black));
+        cmbEstado.addActionListener(this::cmbEstadoActionPerformed);
 
         btnCambiarEstado.setBackground(new java.awt.Color(0, 102, 102));
         btnCambiarEstado.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnCambiarEstado.setForeground(new java.awt.Color(255, 255, 255));
         btnCambiarEstado.setText("Cambiar estado");
         btnCambiarEstado.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        btnCambiarEstado.addActionListener(this::btnCambiarEstadoActionPerformed);
 
-        jLabel24.setBackground(new java.awt.Color(0, 0, 0));
-        jLabel24.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel24.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/check.png"))); // NOI18N
-        jLabel24.setText("Estado del sistema: Operación terminada");
-        jLabel24.setToolTipText("");
-        jLabel24.setOpaque(true);
+        lblEstadoSistema.setBackground(new java.awt.Color(0, 0, 0));
+        lblEstadoSistema.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblEstadoSistema.setForeground(new java.awt.Color(255, 255, 255));
+        lblEstadoSistema.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/check.png"))); // NOI18N
+        lblEstadoSistema.setText("Estado del sistema: ");
+        lblEstadoSistema.setToolTipText("");
+        lblEstadoSistema.setOpaque(true);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+            .addComponent(lblEstadoSistema, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtBuscarFolio)
-                    .addComponent(btnMostrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jSeparator1)
-                    .addComponent(jScrollPane1)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(btnCambiarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel17)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel21)
-                            .addComponent(jLabel23))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
-            .addComponent(jLabel24, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(50, 50, 50)
-                .addComponent(btnCambiarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtBuscarFolio)
+                            .addComponent(btnMostrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jSeparator1)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel17)
+                                    .addComponent(jLabel19)
+                                    .addComponent(jLabel21)
+                                    .addComponent(jLabel23))
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(cmbEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap())))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -395,15 +404,15 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel23)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnCambiarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblEstadoSistema, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jComboBox1.getAccessibleContext().setAccessibleName("");
+        cmbEstado.getAccessibleContext().setAccessibleName("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -442,23 +451,42 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    private void cmbEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEstadoActionPerformed
+
+    }//GEN-LAST:event_cmbEstadoActionPerformed
 
     private void cmbCategoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCategoriaActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_cmbCategoriaActionPerformed
 
     private void cmbPrioridadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPrioridadActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_cmbPrioridadActionPerformed
 
     private void txtDescripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescripcionActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_txtDescripcionActionPerformed
 
     private void btnRegistrarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarSolicitudActionPerformed
+        registrarSolicitud();
+    }//GEN-LAST:event_btnRegistrarSolicitudActionPerformed
+
+    private void btnMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarActionPerformed
+        mostrar();
+    }//GEN-LAST:event_btnMostrarActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        buscar();
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar(); 
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnCambiarEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarEstadoActionPerformed
+        cambiarEstado();
+    }//GEN-LAST:event_btnCambiarEstadoActionPerformed
+    private void registrarSolicitud(){
         String nombre = txtNombre.getText().trim();
         String matricula = txtMatricula.getText().trim();
         String correo = txtCorreo.getText().trim();
@@ -584,11 +612,6 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 + "Folio generado: " + folio,"Registro exitoso",
                 JOptionPane.INFORMATION_MESSAGE);
 
-        txtNombre.setText("");
-        txtMatricula.setText("");
-        txtCorreo.setText("");
-        txtDescripcion.setText("");
-
         } catch (java.io.IOException e) {
 
             JOptionPane.showMessageDialog(this,
@@ -596,9 +619,9 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_btnRegistrarSolicitudActionPerformed
-
-    private void btnMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarActionPerformed
+    }
+    
+    private void mostrar(){
         if (!archivo.exists()) {
             JOptionPane.showMessageDialog
         (this, "No existe el archivo solicitudes.txt");
@@ -612,7 +635,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
 
         SwingWorker<List<String[]>, Void> trabajador =
             new SwingWorker<List<String[]>, Void>() {
-
+                
             @Override
             protected List<String[]> doInBackground() throws Exception {
 
@@ -624,16 +647,13 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 String linea;
 
                 while ((linea = lector.readLine()) != null) {
-
                     if (!linea.trim().isEmpty()) {
-
                         String[] datos = linea.split("\\|", -1);
 
                         registros.add(datos);
                     }
                 }
             }
-
             return registros;
         }
 
@@ -641,29 +661,22 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         protected void done() {
 
             try {
-
                 List<String[]> registros = get();
-
                 if (!archivo.exists()) {
-
                     JOptionPane.showMessageDialog(
                             null,
                             "El archivo solicitudes.txt no existe.");
-
                     return;
                 }
 
                 if (registros.isEmpty()) {
-
                     JOptionPane.showMessageDialog(
                             null,
                             "No hay solicitudes registradas.");
-
                     return;
                 }
 
-                for (String[] datos : registros) {
-                    
+                for (String[] datos : registros) {                   
                     if (datos.length < 7) {
                         continue;
                     }
@@ -704,30 +717,22 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 );
 
             } catch (Exception e) {
-
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Error al leer los registros: "
-                        + e.getMessage(),
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE
+                JOptionPane.showMessageDialog(null, "Error al leer los registros: "
+                        + e.getMessage(),"Error",JOptionPane.ERROR_MESSAGE
                 );
             }
         }
     };
-
     trabajador.execute();
-    }//GEN-LAST:event_btnMostrarActionPerformed
-
-    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+    }
+    
+    private void buscar(){
         String folioBuscar = txtBuscarFolio.getText().trim();
 
         if (folioBuscar.isEmpty()) {
-
             JOptionPane.showMessageDialog(
                     this,
                     "Ingresa un folio para realizar la búsqueda.");
-
             return;
         }
 
@@ -740,7 +745,6 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(
                     this,
                     "No existe el archivo solicitudes.txt.");
-
             return;
         }
 
@@ -752,7 +756,6 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
             String linea;
 
             while ((linea = lector.readLine()) != null) {
-
                 if (linea.trim().isEmpty()) {
                     continue;
                 }
@@ -826,8 +829,128 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                     JOptionPane.ERROR_MESSAGE
             );
         }
-    }//GEN-LAST:event_btnBuscarActionPerformed
-        public static void main(String args[]) {
+    }
+    
+    private void limpiar(){
+        txtNombre.setText("");
+        txtMatricula.setText("");
+        txtCorreo.setText("");
+        txtDescripcion.setText("");
+        txtBuscarFolio.setText("");
+
+        cmbCategoria.setSelectedIndex(0);
+        cmbPrioridad.setSelectedIndex(0);
+        cmbEstado.setSelectedIndex(0);
+
+        ((DefaultTableModel) tblResultados.getModel()).setRowCount(0);
+
+        lblEstadoSistema.setText("Estado del sistema: ");  
+    }
+    
+    private void cambiarEstado(){
+        String folio = txtBuscarFolio.getText().trim();
+        if (folio.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Escribe el folio de la solicitud.");
+            return;
+        }
+        String nuevoEstado = cmbEstado.getSelectedItem().toString();
+
+        try {
+            String[] reg = buscarRegistro(folio);
+            if (reg == null) {
+                JOptionPane.showMessageDialog(this,
+                        "No existe una solicitud con el folio: " + folio,
+                        "Solicitud no encontrada", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            if (reg[7].equals(nuevoEstado)) {
+                JOptionPane.showMessageDialog(this,
+                        "La solicitud " + reg[0] + " ya está en estado: " + nuevoEstado);
+                return;
+            }
+
+            int op = JOptionPane.showConfirmDialog(this,
+                    "Folio: " + reg[0] + "\nEstado actual: " + reg[7]
+                    + "\nNuevo estado: " + nuevoEstado + "\n\n¿Confirmas el cambio?",
+                    "Confirmar cambio", JOptionPane.YES_NO_OPTION);
+            if (op != JOptionPane.YES_OPTION) 
+                return;
+
+            actualizarEstadoEnArchivo(reg[0], nuevoEstado);
+            actualizarFilaEnTabla(reg[0], nuevoEstado);
+            
+            String estado = cmbEstado.getSelectedItem().toString();
+            
+            if (estado.equals("Pendiente")){
+                lblEstadoSistema.setText("Estado del sistema: Operación sin atender");
+            } else if (estado.equals("En Proceso")){
+                lblEstadoSistema.setText("Estado del sistema: Operación en proceso");
+            } else if (estado.equals("Resuelto")){
+                lblEstadoSistema.setText("Estado del sistema: Operación completada");
+            }
+
+            JOptionPane.showMessageDialog(this,
+                    "La solicitud " + reg[0] + " ahora está en estado: " + nuevoEstado,
+                    "Estado actualizado", JOptionPane.INFORMATION_MESSAGE);
+
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al leer o escribir el archivo: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void actualizarEstadoEnArchivo(String folio, String nuevoEstado) throws IOException {
+        List<String> lineas = new ArrayList<>();
+        try (BufferedReader lector = new BufferedReader(new FileReader(archivo))) {
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                String[] c = linea.split("\\|", -1);
+                if (c.length >= 7 && c[0].trim().equalsIgnoreCase(folio)) {
+                    linea = String.join("|", c[0], c[1], c[2], c[3], c[4], c[5], c[6], nuevoEstado);
+                }
+                lineas.add(linea); 
+            }
+        }
+        File temporal = new File(archivo.getPath() + ".tmp");
+        try (BufferedWriter escritor = new BufferedWriter(new FileWriter(temporal))) {
+            for (String l : lineas) {
+                escritor.write(l);
+                escritor.newLine();
+            }
+        }
+        Files.move(temporal.toPath(), archivo.toPath(), StandardCopyOption.REPLACE_EXISTING);
+    }
+    
+    private String[] buscarRegistro(String folio) throws IOException {
+        if (!archivo.exists()) return null;
+        try (BufferedReader lector = new BufferedReader(new FileReader(archivo))) {
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                if (linea.trim().isEmpty()) continue;
+                String[] c = linea.split("\\|", -1);
+                if (c.length < 7) continue; // registro con formato inválido: se ignora
+                if (c[0].trim().equalsIgnoreCase(folio)) {
+                    String[] reg = java.util.Arrays.copyOf(c, 8);
+                    if (reg[7] == null || reg[7].trim().isEmpty()) reg[7] = "Pendiente";
+                    return reg;
+                }
+            }
+        }
+        return null;
+    }
+    
+    private void actualizarFilaEnTabla(String folio, String nuevoEstado) {
+        DefaultTableModel modelo = (DefaultTableModel) tblResultados.getModel();
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            Object valor = modelo.getValueAt(i, 0);
+            if (valor != null && valor.toString().equalsIgnoreCase(folio)) {
+                modelo.setValueAt(nuevoEstado, i, 7);
+            }
+        }
+    }
+    
+    public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new sisSoporteTecnicoJF().setVisible(true));
     }
 
@@ -838,8 +961,8 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     private javax.swing.JButton btnMostrar;
     private javax.swing.JButton btnRegistrarSolicitud;
     private javax.swing.JComboBox<String> cmbCategoria;
+    private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JComboBox<String> cmbPrioridad;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -854,7 +977,6 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
@@ -863,6 +985,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel lblEstadoSistema;
     private javax.swing.JTable tblResultados;
     private javax.swing.JTextField txtBuscarFolio;
     private javax.swing.JTextField txtCorreo;
