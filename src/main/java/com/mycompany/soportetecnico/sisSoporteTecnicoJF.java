@@ -18,10 +18,51 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(sisSoporteTecnicoJF.class.getName());
     
+    // Archivo donde se almanecan solicitudes registradas
     private final File archivo = new File("solicitudes.txt");
+    private boolean consultaEnProceso = false;
     
     public sisSoporteTecnicoJF() {
         initComponents();
+        
+        try {
+            actualizarContador(contarSolicitudesValidas());
+        } catch (java.io.IOException e) {
+            lblCantidadRegistros.setText("Total de registros: 0");
+        }
+    }
+    
+    private void actualizarContador(int total) {
+            lblCantidadRegistros.setText("Total de registros: " + total);
+    }
+    
+    private int contarSolicitudesValidas() throws java.io.IOException {
+        int total = 0;
+
+        if (!archivo.exists()) {
+            return total;
+        }
+
+        try (java.io.BufferedReader lector =
+                new java.io.BufferedReader(
+                new java.io.FileReader(archivo))) {
+
+            String linea;
+
+            while ((linea = lector.readLine()) != null) {
+                if (linea.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] datos = linea.split("\\|", -1);
+
+                if (datos.length == 8) {
+                    total++;
+                }
+            }
+        }
+
+        return total;
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -64,6 +105,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         cmbEstado = new javax.swing.JComboBox<>();
         btnCambiarEstado = new javax.swing.JButton();
         lblEstadoSistema = new javax.swing.JLabel();
+        lblCantidadRegistros = new javax.swing.JLabel();
 
         jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(255, 255, 255));
@@ -353,6 +395,11 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         lblEstadoSistema.setToolTipText("");
         lblEstadoSistema.setOpaque(true);
 
+        lblCantidadRegistros.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCantidadRegistros.setForeground(new java.awt.Color(255, 255, 255));
+        lblCantidadRegistros.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCantidadRegistros.setText("Número de Registros: ");
+
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
@@ -361,26 +408,25 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtBuscarFolio)
+                    .addComponent(btnMostrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jSeparator1)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+                    .addComponent(cmbEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel17)
+                            .addComponent(jLabel19)
+                            .addComponent(jLabel21)
+                            .addComponent(jLabel23))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(btnCambiarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtBuscarFolio)
-                            .addComponent(btnMostrar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jSeparator1)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
-                            .addGroup(jPanel6Layout.createSequentialGroup()
-                                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel17)
-                                    .addComponent(jLabel19)
-                                    .addComponent(jLabel21)
-                                    .addComponent(jLabel23))
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addComponent(cmbEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addContainerGap())))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(lblCantidadRegistros, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -406,7 +452,9 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(cmbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnCambiarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnCambiarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCantidadRegistros))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblEstadoSistema, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -497,7 +545,9 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         if(nombre.isEmpty() || matricula.isEmpty() 
            || correo.isEmpty() || descripcion.isEmpty()){
             JOptionPane.showMessageDialog
-            (this, "Debes llenar todos los campos");
+            (this, "Debes llenar todos los campos", 
+                    "Campos vacíos",JOptionPane.WARNING_MESSAGE);
+            return;
         }
         
         if (!nombre.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$")) {
@@ -505,6 +555,25 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 "El nombre solo debe contener letras y espacios.", 
                 "Error de validación", JOptionPane.ERROR_MESSAGE);
             txtNombre.requestFocus();
+            return;
+        }
+        
+        try {
+            if (matriculaExiste(matricula)) {
+                JOptionPane.showMessageDialog(this,
+                    "Esta matrícula ya tiene una solicitud registrada.",
+                    "Matrícula duplicada",
+                    JOptionPane.WARNING_MESSAGE);
+
+                txtMatricula.requestFocus();
+                return;
+            }
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this,
+                "Error al verificar la matrícula: " + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
             return;
         }
         
@@ -533,50 +602,63 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
             return;
         }
         
+        if (descripcion.contains("|")) {
+            JOptionPane.showMessageDialog(this,
+                "La descripción no puede contener el símbolo |.",
+                "Error de validación",
+                JOptionPane.ERROR_MESSAGE);
+
+            txtDescripcion.requestFocus();
+            return;
+        }
+        
         int numero = 1;
 
         try {
             if (archivo.exists()) {
+                try (BufferedReader lector =
+                        new BufferedReader(new FileReader(archivo))) {
 
-                BufferedReader lector = new BufferedReader(
-                        new FileReader(archivo));
+                    String linea;
 
-                String linea;
+                    while ((linea = lector.readLine()) != null) {
+                        if (linea.trim().isEmpty()) {
+                            continue;
+                        }
 
-                while ((linea = lector.readLine()) != null) {
-                    String[] datos = linea.split("\\|");
+                        String[] datos = linea.split("\\|", -1);
 
-                    if (datos[0].startsWith("ST")) {
-                        int actual = Integer.parseInt(
-                                datos[0].substring(2));
+                        if (datos.length >= 1
+                                && datos[0].matches("^ST\\d+$")) {
+                            int actual = Integer.parseInt(
+                                    datos[0].substring(2));
 
-                        if (actual >= numero) {
-                            numero = actual + 1;
+                            if (actual >= numero) {
+                                numero = actual + 1;
+                            }
                         }
                     }
                 }
-
-                lector.close();
             }
 
         } catch (IOException | NumberFormatException e) {
 
             JOptionPane.showMessageDialog(this,
-                    "Error al generar el folio: " + e.getMessage());
+                "Error al generar el folio: " + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         String folio = String.format("ST%03d", numero);
-
         String estado = "Pendiente";
         
         try {
             boolean folioExiste = false;
 
             if (archivo.exists()) {
-                java.io.BufferedReader lector =
-                    new java.io.BufferedReader(
-                    new java.io.FileReader(archivo));
+                try (BufferedReader lector =
+                    new BufferedReader(new FileReader(archivo))) {
 
             String linea;
 
@@ -585,10 +667,9 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 if (linea.startsWith(folio + "|")) {
                     folioExiste = true;
                     break;
+                    }
                 }
             }
-
-            lector.close();
         }
 
         if (folioExiste) {
@@ -611,6 +692,8 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Solicitud registrada correctamente.\n"
                 + "Folio generado: " + folio,"Registro exitoso",
                 JOptionPane.INFORMATION_MESSAGE);
+        
+        actualizarContador(contarSolicitudesValidas());
 
         } catch (java.io.IOException e) {
 
@@ -622,213 +705,245 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     }
     
     private void mostrar(){
-        if (!archivo.exists()) {
-            JOptionPane.showMessageDialog
-        (this, "No existe el archivo solicitudes.txt");
-        return;
+
+        if (consultaEnProceso) {
+            return;
         }
-        
+
         DefaultTableModel modelo =
             (DefaultTableModel) tblResultados.getModel();
 
         modelo.setRowCount(0);
 
-        SwingWorker<List<String[]>, Void> trabajador =
-            new SwingWorker<List<String[]>, Void>() {
-                
-            @Override
-            protected List<String[]> doInBackground() throws Exception {
-
-            List<String[]> registros = new ArrayList<>();
-
-            try (BufferedReader lector =
-                    new BufferedReader(new FileReader(archivo))) {
-
-                String linea;
-
-                while ((linea = lector.readLine()) != null) {
-                    if (!linea.trim().isEmpty()) {
-                        String[] datos = linea.split("\\|", -1);
-
-                        registros.add(datos);
-                    }
-                }
-            }
-            return registros;
+        if (!archivo.exists()) {
+            JOptionPane.showMessageDialog(this,
+                "No existe el archivo solicitudes.txt");
+            actualizarContador(0);
+            return;
         }
 
-        @Override
-        protected void done() {
+        consultaEnProceso = true;
+        btnMostrar.setEnabled(false);
+        btnBuscar.setEnabled(false);
+        btnCambiarEstado.setEnabled(false);
 
-            try {
-                List<String[]> registros = get();
-                if (!archivo.exists()) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "El archivo solicitudes.txt no existe.");
-                    return;
-                }
+        lblEstadoSistema.setText("Estado del sistema: Cargando registros...");
 
-                if (registros.isEmpty()) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "No hay solicitudes registradas.");
-                    return;
-                }
+            SwingWorker<ResultadoLectura, Void> trabajador =
+                new SwingWorker<ResultadoLectura, Void>() {
 
-                for (String[] datos : registros) {                   
-                    if (datos.length < 7) {
-                        continue;
+                @Override
+                protected ResultadoLectura doInBackground() throws Exception {
+
+                    ResultadoLectura resultado = new ResultadoLectura();
+
+                    try (BufferedReader lector =
+                            new BufferedReader(new FileReader(archivo))) {
+
+                        String linea;
+
+                        while ((linea = lector.readLine()) != null) {
+
+                            if (linea.trim().isEmpty()) {
+                                continue;
+                            }
+
+                            String[] datos = linea.split("\\|", -1);
+
+                            if (datos.length == 8) {
+                                resultado.registros.add(datos);
+                            } else {
+                                resultado.registrosInvalidos++;
+                            }
+                        }
                     }
 
-                    String folio = datos[0];
-                    String solicitante = datos[1];
-                    String matricula = datos[2];
-                    String correo = datos[3];
-                    String categoria = datos[4];
-                    String prioridad = datos [5];
-                    String descripcion = datos[6];
-                    String estado;
-
-                    if (datos.length >= 8 && !datos[7].trim().isEmpty()) {
-                        estado = datos[7];
-                    } else {
-                        estado = "Pendiente";
-                    }
-
-                    modelo.addRow(new Object[]{
-                        folio,
-                        solicitante,
-                        matricula,
-                        correo,
-                        categoria,
-                        prioridad,
-                        descripcion,
-                        estado
-                    });
+                    return resultado;
                 }
 
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Se encontraron " + registros.size()
-                        + " registros.",
-                        "Consulta completada",
-                        JOptionPane.INFORMATION_MESSAGE
-                );
+                @Override
+                protected void done() {
 
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(null, "Error al leer los registros: "
-                        + e.getMessage(),"Error",JOptionPane.ERROR_MESSAGE
-                );
-            }
+                    try {
+
+                        ResultadoLectura resultado = get();
+
+                        for (String[] datos : resultado.registros) {
+                            modelo.addRow(datos);
+                        }
+
+                        actualizarContador(resultado.registros.size());
+
+                        lblEstadoSistema.setText(
+                            "Estado del sistema: Consulta completada");
+
+                        String mensaje = "Se encontraron "
+                                + resultado.registros.size()
+                                + " registros válidos.";
+
+                        if (resultado.registrosInvalidos > 0) {
+                            mensaje += "\nSe detectaron "
+                                    + resultado.registrosInvalidos
+                                    + " registros incompletos.";
+                        }
+
+                        JOptionPane.showMessageDialog(
+                            sisSoporteTecnicoJF.this,
+                            mensaje,
+                            "Consulta completada",
+                            JOptionPane.INFORMATION_MESSAGE);
+
+                    } catch (Exception e) {
+
+                        lblEstadoSistema.setText(
+                            "Estado del sistema: Error de lectura");
+
+                        JOptionPane.showMessageDialog(
+                            sisSoporteTecnicoJF.this,
+                            "Error al leer los registros: " + e.getMessage(),
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
+
+                    } finally {
+
+                        consultaEnProceso = false;
+                        btnMostrar.setEnabled(true);
+                        btnBuscar.setEnabled(true);
+                        btnCambiarEstado.setEnabled(true);
+                    }
+                }
+            };
+
+            trabajador.execute();
         }
-    };
-    trabajador.execute();
-    }
     
     private void buscar(){
+        if (consultaEnProceso) {
+            return;
+        }
+
         String folioBuscar = txtBuscarFolio.getText().trim();
 
         if (folioBuscar.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Ingresa un folio para realizar la búsqueda.");
+
+            JOptionPane.showMessageDialog(this,
+                "Ingresa un folio para realizar la búsqueda.");
+
             return;
         }
 
         DefaultTableModel modelo =
-                (DefaultTableModel) tblResultados.getModel();
+            (DefaultTableModel) tblResultados.getModel();
 
         modelo.setRowCount(0);
 
         if (!archivo.exists()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No existe el archivo solicitudes.txt.");
+
+            JOptionPane.showMessageDialog(this,
+                "No existe el archivo solicitudes.txt.");
+
+            actualizarContador(0);
             return;
         }
 
-        boolean encontrado = false;
+        consultaEnProceso = true;
+        btnMostrar.setEnabled(false);
+        btnBuscar.setEnabled(false);
+        btnCambiarEstado.setEnabled(false);
 
-        try (BufferedReader lector =
-                new BufferedReader(new FileReader(archivo))) {
+        lblEstadoSistema.setText("Estado del sistema: Buscando...");
 
-            String linea;
+        SwingWorker<String[], Void> trabajador =
+            new SwingWorker<String[], Void>() {
 
-            while ((linea = lector.readLine()) != null) {
-                if (linea.trim().isEmpty()) {
-                    continue;
+            @Override
+            protected String[] doInBackground() throws Exception {
+
+                // La búsqueda se realiza fuera del hilo de Swing.
+                try (BufferedReader lector =
+                        new BufferedReader(new FileReader(archivo))) {
+
+                    String linea;
+
+                    while ((linea = lector.readLine()) != null) {
+
+                        if (linea.trim().isEmpty()) {
+                            continue;
+                        }
+
+                        String[] datos = linea.split("\\|", -1);
+
+                        if (datos.length != 8) {
+                            continue;
+                        }
+
+                        if (datos[0].trim().equalsIgnoreCase(
+                                folioBuscar)) {
+
+                            return datos;
+                        }
+                    }
                 }
 
-                String[] datos = linea.split("\\|", -1);
+                return null;
+            }
 
-                if (datos.length < 7) {
-                    continue;
-                }
+            @Override
+            protected void done() {
 
-                if (datos[0].trim().equalsIgnoreCase(folioBuscar)) {
+                try {
 
-                    String folio = datos[0];
-                    String solicitante = datos[1];
-                    String matricula = datos[2];
-                    String correo = datos[3];
-                    String categoria = datos[4];
-                    String prioridad = datos[5];
-                    String descripcion = datos[6];
+                    String[] datos = get();
 
-                    String estado;
+                    if (datos != null) {
 
-                    if (datos.length >= 8 && !datos[7].trim().isEmpty()) {
-                        estado = datos[7];
+                        modelo.addRow(datos);
+
+                        lblEstadoSistema.setText(
+                            "Estado del sistema: Solicitud encontrada");
+
+                        JOptionPane.showMessageDialog(
+                            sisSoporteTecnicoJF.this,
+                            "Solicitud encontrada correctamente.",
+                            "Búsqueda completada",
+                            JOptionPane.INFORMATION_MESSAGE);
+
                     } else {
-                        estado = "Pendiente";
+
+                        lblEstadoSistema.setText(
+                            "Estado del sistema: Solicitud no encontrada");
+
+                        JOptionPane.showMessageDialog(
+                            sisSoporteTecnicoJF.this,
+                            "No se encontró ninguna solicitud con el folio: "
+                            + folioBuscar,
+                            "Solicitud no encontrada",
+                            JOptionPane.WARNING_MESSAGE);
                     }
 
-                    modelo.addRow(new Object[]{
-                        folio,
-                        solicitante,
-                        matricula,
-                        correo,
-                        categoria,
-                        prioridad,
-                        descripcion,
-                        estado
-                    });
+                } catch (Exception e) {
 
-                    encontrado = true;
-                    break;
+                    lblEstadoSistema.setText(
+                        "Estado del sistema: Error de lectura");
+
+                    JOptionPane.showMessageDialog(
+                        sisSoporteTecnicoJF.this,
+                        "Error al leer el archivo: "
+                        + e.getMessage(),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+
+                } finally {
+
+                    consultaEnProceso = false;
+                    btnMostrar.setEnabled(true);
+                    btnBuscar.setEnabled(true);
+                    btnCambiarEstado.setEnabled(true);
                 }
             }
+        };
 
-            if (encontrado) {
-
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Solicitud encontrada correctamente.",
-                        "Búsqueda completada",
-                        JOptionPane.INFORMATION_MESSAGE
-                );
-
-            } else {
-
-                JOptionPane.showMessageDialog(
-                        this,
-                        "No se encontró ninguna solicitud con el folio: "
-                        + folioBuscar,
-                        "Solicitud no encontrada",
-                        JOptionPane.WARNING_MESSAGE
-                );
-            }
-
-        } catch (IOException e) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Error al leer el archivo: " + e.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
+        trabajador.execute();
     }
     
     private void limpiar(){
@@ -900,13 +1015,41 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         }
     }
     
+    private boolean matriculaExiste(String matricula)
+            throws IOException {
+
+        if (!archivo.exists()) {
+            return false;
+        }
+
+        try (BufferedReader lector =
+                new BufferedReader(new FileReader(archivo))) {
+
+            String linea;
+
+            while ((linea = lector.readLine()) != null) {
+                if (linea.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] datos = linea.split("\\|", -1);
+
+                if (datos.length >= 3
+                        && datos[2].trim().equals(matricula)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    
     private void actualizarEstadoEnArchivo(String folio, String nuevoEstado) throws IOException {
         List<String> lineas = new ArrayList<>();
         try (BufferedReader lector = new BufferedReader(new FileReader(archivo))) {
             String linea;
             while ((linea = lector.readLine()) != null) {
                 String[] c = linea.split("\\|", -1);
-                if (c.length >= 7 && c[0].trim().equalsIgnoreCase(folio)) {
+                if (c.length >= 8 && c[0].trim().equalsIgnoreCase(folio)) {
                     linea = String.join("|", c[0], c[1], c[2], c[3], c[4], c[5], c[6], nuevoEstado);
                 }
                 lineas.add(linea); 
@@ -929,7 +1072,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
             while ((linea = lector.readLine()) != null) {
                 if (linea.trim().isEmpty()) continue;
                 String[] c = linea.split("\\|", -1);
-                if (c.length < 7) continue; // registro con formato inválido: se ignora
+                if (c.length != 8) continue; 
                 if (c[0].trim().equalsIgnoreCase(folio)) {
                     String[] reg = java.util.Arrays.copyOf(c, 8);
                     if (reg[7] == null || reg[7].trim().isEmpty()) reg[7] = "Pendiente";
@@ -948,6 +1091,11 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
                 modelo.setValueAt(nuevoEstado, i, 7);
             }
         }
+    }
+    
+    private static class ResultadoLectura {
+        List<String[]> registros = new ArrayList<>();
+        int registrosInvalidos = 0;
     }
     
     public static void main(String args[]) {
@@ -985,6 +1133,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel lblCantidadRegistros;
     private javax.swing.JLabel lblEstadoSistema;
     private javax.swing.JTable tblResultados;
     private javax.swing.JTextField txtBuscarFolio;

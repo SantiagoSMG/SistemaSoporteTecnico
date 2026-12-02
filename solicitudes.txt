@@ -1,4 +1,6 @@
 ST001|Luis Enriquez|214551|luisinho2@gmail.com|Hardware|Media|Mala conexión de mouse|Pendiente
-ST002|Angel Torres|204912|angeltowers@gmail.com|Software|Media|No es posible la descarga de archivos|En Proceso
+ST002|Angel Torres|204912|angeltowers@gmail.com|Software|Media|No es posible la descarga de archivos|Resuelto
 ST003|Luis Álvarez|231090|luisalvarez27@gmail.com|Virus y malware|Alta|Se metió un troyano a mi PC|Pendiente
 ST004|Adrián Méndez|211742|adrimendez@gmail.com|Seguridad informática|Baja|No puedo instalar antivirus en pc|Resuelto
+ST005|Kevin Cota|289675|kevincota22@gmail.com|Correo electrónico|Baja|No puedo conectar correo de gmail con spotify|Pendiente
+ST006|Mario Gómez|265410|mariogomez22@gmail.com|Cuentas y contraseñas|Alta|No cuento con otro correo para recuperar contraseña|Pendiente
