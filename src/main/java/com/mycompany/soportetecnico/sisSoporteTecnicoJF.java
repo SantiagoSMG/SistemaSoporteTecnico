@@ -170,6 +170,7 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
         txtMatricula.setForeground(new java.awt.Color(255, 255, 255));
         txtMatricula.setText("6 dígitos");
         txtMatricula.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.black, java.awt.Color.black));
+        txtMatricula.addActionListener(this::txtMatriculaActionPerformed);
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(255, 255, 255));
@@ -534,6 +535,10 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     private void btnCambiarEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarEstadoActionPerformed
         cambiarEstado();
     }//GEN-LAST:event_btnCambiarEstadoActionPerformed
+
+    private void txtMatriculaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMatriculaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtMatriculaActionPerformed
     private void registrarSolicitud(){
         String nombre = txtNombre.getText().trim();
         String matricula = txtMatricula.getText().trim();
@@ -947,11 +952,11 @@ public class sisSoporteTecnicoJF extends javax.swing.JFrame {
     }
     
     private void limpiar(){
-        txtNombre.setText("");
-        txtMatricula.setText("");
-        txtCorreo.setText("");
-        txtDescripcion.setText("");
-        txtBuscarFolio.setText("");
+        txtNombre.setText("Nombre completo");
+        txtMatricula.setText("6 dígitos");
+        txtCorreo.setText("correo@ejemplo.com");
+        txtDescripcion.setText("Describe el problema...");
+        txtBuscarFolio.setText("Ej. ST001");
 
         cmbCategoria.setSelectedIndex(0);
         cmbPrioridad.setSelectedIndex(0);
